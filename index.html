@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>SuperBikes Showroom</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header id="mainHeader">
+  <div class="logo">🔥 SuperBikes</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#bikes">Bikes</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search bike, brand, cc…" autocomplete="off">
+    <div id="searchDropdown"></div>
+  </div>
+  <div class="header-actions">
+    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+    <button class="cart-btn-header" id="cartBtnHeader">
+      🛒 <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="home">
+  <div class="hero-badge">India's Premier Superbike Showroom</div>
+  <h2>Ride <span>The</span> Power</h2>
+  <p>Experience Speed. Performance. Domination.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">21</div><div class="stat-lbl">Superbikes</div></div>
+    <div class="stat"><div class="stat-num">217+</div><div class="stat-lbl">Max HP</div></div>
+    <div class="stat"><div class="stat-num">0%</div><div class="stat-lbl">EMI Options</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Support</div></div>
+  </div>
+</section>
+
+<!-- ═══════ FILTER ═══════ -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All Bikes</button>
+  <button class="filter-btn" data-filter="supersport">Supersport</button>
+  <button class="filter-btn" data-filter="naked">Naked</button>
+  <button class="filter-btn" data-filter="cruiser">Cruiser</button>
+  <button class="filter-btn" data-filter="sport">Sport</button>
+  <button class="filter-btn" data-filter="cafe">Café Racer</button>
+</div>
+
+<!-- ═══════ BIKES GRID ═══════ -->
+<section class="bikes" id="bikes">
+  <div class="bikes-header"><h2>Featured Superbikes</h2></div>
+  <div class="bike-container" id="bikeGrid"></div>
+  <div class="no-results" id="noResults">No bikes found.</div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-grid">
+    <div class="contact-item"><span class="ci">📍</span> Hyderabad, India</div>
+    <div class="contact-item"><span class="ci">📞</span> +91 9440600782</div>
+    <div class="contact-item"><span class="ci">📧</span> manikanta@gmail.com</div>
+  </div>
+</section>
+<footer>© 2026 <span>SuperBikes Showroom</span> — Ride The Power 🔥</footer>
+
+<!-- ═══════ BIKE DETAIL MODAL ═══════ -->
+<div class="modal-overlay" id="bikeModalOverlay">
+  <div class="modal">
+    <button class="close-btn" id="closeBikeModal">✕</button>
+    <img class="modal-img" id="modalImg" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-top">
+        <div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-spec" id="modalSpec"></div>
+        </div>
+        <div class="modal-price" id="modalPrice"></div>
+      </div>
+      <div class="specs-grid" id="modalSpecs"></div>
+      <div class="features-list" id="modalFeatures"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-cta">
+        <button class="cta-primary" id="modalCartBtn">🛒 Add to Cart</button>
+        <button class="cta-secondary" id="modalWishBtn">♡ Wishlist</button>
+        <button class="cta-secondary" onclick="closeBikeModal()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ CART DRAWER ═══════ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>🛒 My Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your cart is empty. Add a superbike!</div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+    <button class="checkout-btn" id="goCheckoutBtn">Proceed to Checkout →</button>
+  </div>
+</div>
+<button class="cart-btn-float" id="cartBtnFloat" onclick="toggleCart()">
+  🛒<span class="cart-count-float" id="cartCountFloat">0</span>
+</button>
+
+<!-- ═══════ CHECKOUT PAGE ═══════ -->
+<div class="checkout-page" id="checkoutPage">
+  <div class="checkout-header">
+    <button class="back-btn" id="backToShop">← Back to Shop</button>
+    <div class="checkout-logo">🔥 SuperBikes — Checkout</div>
+    <button class="theme-toggle" id="checkoutThemeToggle">🌙</button>
+  </div>
+
+  <div class="checkout-layout">
+    <!-- LEFT FORM -->
+    <div class="checkout-left">
+
+      <!-- DELIVERY -->
+      <div class="co-section">
+        <div class="co-section-title"><span class="step-num">1</span> Delivery Information</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="coName" placeholder="Manikanta "></div>
+          <div class="form-group"><label>Phone *</label><input type="tel" id="coPhone" placeholder="+91 9440600782"></div>
+          <div class="form-group full"><label>Address *</label><input type="text" id="coAddress" placeholder="Flat / Street / Area"></div>
+          <div class="form-group"><label>City *</label><input type="text" id="coCity" placeholder="Hyderabad"></div>
+          <div class="form-group"><label>PIN Code *</label><input type="text" id="coPIN" placeholder="500001"></div>
+          <div class="form-group">
+            <label>State</label>
+            <select id="coState">
+              <option value="">Select State</option>
+              <option>Telangana</option><option>Andhra Pradesh</option>
+              <option>Karnataka</option><option>Tamil Nadu</option>
+              <option>Maharashtra</option><option>Delhi</option>
+              <option>Gujarat</option><option>Rajasthan</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Shipping Option</label>
+            <select id="coShipping">
+              <option value="0">🏍️ Showroom Pickup — FREE</option>
+              <option value="4999">🚚 Home Delivery — ₹4,999</option>
+              <option value="9999">⚡ Express Delivery — ₹9,999</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- COUPON -->
+      <div class="co-section">
+        <div class="co-section-title"><span class="step-num">2</span> Discount &amp; Coupon</div>
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="Enter coupon (e.g. SUPERBIKE10)">
+          <button class="apply-coupon-btn" id="applyCouponBtn">Apply</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg"></div>
+        <div class="available-coupons">
+          <p class="coupon-hint">Available codes:</p>
+          <div class="coupon-chips">
+            <span class="coupon-chip" onclick="applyCouponCode('SUPERBIKE10')">SUPERBIKE10 — 10% off</span>
+            <span class="coupon-chip" onclick="applyCouponCode('FLAT5000')">FLAT5000 — ₹5,000 off</span>
+            <span class="coupon-chip" onclick="applyCouponCode('NEWRIDER')">NEWRIDER — 5% off</span>
+            <span class="coupon-chip" onclick="applyCouponCode('HYDBIKE15')">HYDBIKE15 — 15% off</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="co-section">
+        <div class="co-section-title"><span class="step-num">3</span> Payment Method</div>
+        <div class="pay-method-grid">
+          <label class="pay-method-card" data-method="cod">
+            <input type="radio" name="payMethod" value="cod" checked>
+            <span class="pay-icon">💵</span><span class="pay-label">Cash on Delivery</span>
+          </label>
+          <label class="pay-method-card" data-method="upi">
+            <input type="radio" name="payMethod" value="upi">
+            <span class="pay-icon">📱</span><span class="pay-label">UPI</span>
+          </label>
+          <label class="pay-method-card" data-method="emi">
+            <input type="radio" name="payMethod" value="emi">
+            <span class="pay-icon">💳</span><span class="pay-label">EMI</span>
+          </label>
+          <label class="pay-method-card" data-method="bank">
+            <input type="radio" name="payMethod" value="bank">
+            <span class="pay-icon">🏦</span><span class="pay-label">Net Banking</span>
+          </label>
+        </div>
+
+        <div class="pay-detail" id="detail-cod">
+          <div class="pay-info-box">
+            <p>✅ Pay cash at showroom pickup or on delivery.</p>
+            <p class="muted-text">A confirmation call will be made within 24 hours.</p>
+          </div>
+        </div>
+
+        <div class="pay-detail" id="detail-upi">
+          <div class="upi-wrap">
+            <div class="upi-qr">📱</div>
+            <div class="upi-id">manikanta@upi</div>
+            <p class="muted-text">Scan QR or pay to UPI ID. Share screenshot after payment.</p>
+            <div class="upi-apps">
+              <div class="upi-app"><span>📲</span><small>PhonePe</small></div>
+              <div class="upi-app"><span>💚</span><small>GPay</small></div>
+              <div class="upi-app"><span>💛</span><small>Paytm</small></div>
+              <div class="upi-app"><span>🔵</span><small>BHIM</small></div>
+            </div>
+            <div class="form-group" style="width:100%;margin-top:12px">
+              <label>UPI Transaction ID *</label>
+              <input type="text" id="upiTxnId" placeholder="e.g. 4152384601928374">
+            </div>
+          </div>
+        </div>
+
+        <div class="pay-detail" id="detail-emi">
+          <div class="form-group">
+            <label>Select EMI Tenure</label>
+            <select id="emiTenure">
+              <option value="6_0">6 Months — 0% Interest</option>
+              <option value="12_7">12 Months — 7% p.a.</option>
+              <option value="18_8">18 Months — 8% p.a.</option>
+              <option value="24_9">24 Months — 9% p.a.</option>
+              <option value="36_10">36 Months — 10% p.a.</option>
+            </select>
+          </div>
+          <div class="emi-preview" id="emiPreview"></div>
+          <div class="form-grid" style="margin-top:12px">
+            <div class="form-group"><label>Card Last 4 Digits *</label><input type="text" id="emiCard" placeholder="XXXX" maxlength="4"></div>
+            <div class="form-group"><label>Bank Name *</label><input type="text" id="emiBank" placeholder="e.g. HDFC Bank"></div>
+          </div>
+        </div>
+
+        <div class="pay-detail" id="detail-bank">
+          <div class="bank-grid">
+            <button class="bank-opt" onclick="selectBank(this)">🏦 SBI</button>
+            <button class="bank-opt" onclick="selectBank(this)">🏦 HDFC</button>
+            <button class="bank-opt" onclick="selectBank(this)">🏦 ICICI</button>
+            <button class="bank-opt" onclick="selectBank(this)">🏦 Axis</button>
+            <button class="bank-opt" onclick="selectBank(this)">🏦 Kotak</button>
+            <button class="bank-opt" onclick="selectBank(this)">🏦 PNB</button>
+            <button class="bank-opt" onclick="selectBank(this)">🏦 BOB</button>
+            <button class="bank-opt" onclick="selectBank(this)">🏦 Other</button>
+          </div>
+          <div class="pay-info-box" style="margin-top:12px">
+            <p>You will be redirected to your bank's secure payment portal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SUMMARY -->
+    <div class="checkout-right">
+      <div class="co-section">
+        <div class="co-section-title">Order Summary</div>
+        <div class="order-items" id="orderItems"></div>
+        <div class="price-breakdown">
+          <div class="price-row"><span>Bike Price (Ex-showroom)</span><span id="sumSubtotal">₹0</span></div>
+          <div class="price-row"><span>On-Road (RTO + Insurance)</span><span id="sumOnRoad">₹0</span></div>
+          <div class="price-row"><span>Shipping</span><span id="sumShipping">FREE</span></div>
+          <div class="price-row discount-row" id="discountRow" style="display:none">
+            <span>Discount <span class="discount-code-tag" id="discountCodeTag"></span></span>
+            <span id="sumDiscount" class="green-text"></span>
+          </div>
+          <div class="price-row total-row"><span>Total Payable</span><strong id="sumTotal">₹0</strong></div>
+        </div>
+        <button class="place-order-btn" id="placeOrderBtn">🏍️ Place Order</button>
+        <p class="secure-text">🔒 100% Secure &amp; Encrypted Checkout</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ORDER SUCCESS ═══════ -->
+<div class="order-success-overlay" id="orderSuccess">
+  <div class="order-success-box">
+    <div class="success-anim">🏍️</div>
+    <h2>Order Placed Successfully!</h2>
+    <p id="successMsg"></p>
+    <div class="success-details" id="successDetails"></div>
+    <button class="cta-primary" onclick="resetAfterOrder()" style="margin-top:24px;width:100%">🛒 Continue Shopping</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
